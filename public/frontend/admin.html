@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel de administración | Currículums Digitales</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="pagina-admin">
+
+    <nav class="admin-barra">
+        <a href="index.html" class="admin-logo">
+            <span class="admin-logo-icono">CD</span>
+            <span>Currículums Digitales</span>
+        </a>
+        <button id="btn-cerrar-sesion" class="btn-cerrar-sesion">
+        Cerrar sesión
+        </button>
+    </nav>
+
+    <main class="admin-main">
+
+        <section class="admin-bienvenida" id="admin-bienvenida">
+            <div>
+                <p class="admin-subtitulo">PANEL DE CONTROL</p>
+                <h1>Bienvenido</h1>
+                <p class="admin-descripcion">
+                    Administra tu información profesional y mantén actualizado tu currículum digital.
+                </p>
+            </div>
+        </section>
+
+        <section class="admin-container" id="admin-contenido">
+
+            <div class="admin-encabezado">
+                <div>
+                    <p class="admin-subtitulo">SESIÓN ACTIVA</p>
+                    <h2 id="nombre-usuario">Cargando información...</h2>
+                </div>
+            </div>
+
+            <div class="admin-contenido">
+
+                <div class="admin-titulo-seccion" id="titulo-equipo">
+                    <div>
+                        <h3>Equipo de trabajo</h3>
+                        <p>
+                            Consulta los currículums del equipo y administra tu propia información.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="informacion-perfil">
+                    Cargando currículums...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="admin-footer">
+        <p>Proyecto Final - Programación Web</p>
+    </footer>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

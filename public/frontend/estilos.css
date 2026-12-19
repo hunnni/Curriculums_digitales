@@ -1,0 +1,1121 @@
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================================
+   2. PÁGINA PRINCIPAL
+========================================= */
+
+.pagina-inicio {
+    min-height: 100vh;
+    background: #0B1120;
+    color: #E5EAF3;
+}
+
+.pagina-inicio .barra-superior {
+    min-height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0B1120;
+    border-bottom: 1px solid #26344B;
+}
+
+.pagina-inicio .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.pagina-inicio .logo-icono {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    border-radius: 10px;
+    color: white;
+}
+
+.pagina-inicio header {
+    background: linear-gradient(135deg, #111C32, #172B4A);
+    padding: 75px 20px;
+    text-align: center;
+    border-bottom: 1px solid #263B5C;
+}
+
+.pagina-inicio header h1 {
+    color: white;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.pagina-inicio header p {
+    color: #A9BAD3;
+    font-size: 16px;
+}
+
+.pagina-inicio main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 65px auto;
+    padding: 0;
+}
+
+.pagina-inicio #integrantes h2 {
+    color: white;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+/* Tarjetas de integrantes */
+
+.pagina-inicio #contenedor-perfiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.pagina-inicio #contenedor-perfiles article {
+    background: linear-gradient(145deg, #17243A, #111C30);
+    border: 1px solid #293D5C;
+    border-radius: 16px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: 0.3s;
+}
+
+.pagina-inicio #contenedor-perfiles article:hover {
+    transform: translateY(-6px);
+    border-color: #3984E8;
+    box-shadow: 0 12px 30px rgba(35, 110, 210, 0.18);
+}
+
+.pagina-inicio #contenedor-perfiles h3 {
+    color: white;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.pagina-inicio #contenedor-perfiles p {
+    color: #A9BAD3;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.pagina-inicio .foto-integrante {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3984E8;
+    box-shadow: 0 0 0 6px rgba(57, 132, 232, 0.12);
+}
+
+.pagina-inicio #contenedor-perfiles button {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    color: white;
+    border: 1px solid #3984E8;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.pagina-inicio #contenedor-perfiles button:hover {
+    background: #3984E8;
+    transform: translateY(-2px);
+}
+
+/* Acceso privado */
+
+.pagina-inicio .acceso-integrantes {
+    max-width: 850px;
+    margin: 70px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #17243A, #111C30);
+    border: 1px solid #293D5C;
+    border-radius: 18px;
+}
+
+.pagina-inicio .acceso-integrantes h2 {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.pagina-inicio .acceso-integrantes p {
+    color: #A9BAD3;
+    margin-bottom: 25px;
+}
+
+.pagina-inicio .btn-acceso {
+    display: inline-block;
+    padding: 13px 26px;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    color: white;
+    border: 1px solid #3984E8;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.pagina-inicio .btn-acceso:hover {
+    background: #3984E8;
+    transform: translateY(-3px);
+}
+
+/* Currículum público */
+
+.pagina-inicio #contenedor-perfiles .curriculum {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: left;
+    color: #E5EAF3;
+    background: #111C30;
+    border: 1px solid #293D5C;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.pagina-inicio .curriculum .btn-volver {
+    padding: 10px 18px;
+    margin-bottom: 25px;
+    color: #A9BAD3;
+    background: transparent;
+    border: 1px solid #3984E8;
+    border-radius: 8px;
+}
+
+.pagina-inicio .curriculum .btn-volver:hover {
+    background: #2878D7;
+    color: white;
+}
+
+.pagina-inicio .cv-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: #17243A;
+    border: 1px solid #293D5C;
+    border-radius: 14px;
+}
+
+.pagina-inicio .cv-foto {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3984E8;
+}
+
+.pagina-inicio .cv-encabezado h3 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.pagina-inicio .cv-encabezado p {
+    color: #8FB9ED;
+}
+
+.pagina-inicio .cv-presentacion,
+.pagina-inicio .cv-seccion {
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #17243A;
+    border: 1px solid #293D5C;
+    border-radius: 12px;
+}
+
+.pagina-inicio .cv-presentacion h4,
+.pagina-inicio .cv-seccion h4 {
+    color: #65A5F5;
+    font-size: 17px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #344A69;
+}
+
+.pagina-inicio .cv-presentacion p,
+.pagina-inicio .cv-seccion p,
+.pagina-inicio .cv-seccion li {
+    color: #C0CCDD;
+    line-height: 1.7;
+}
+
+.pagina-inicio .cv-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.pagina-inicio .cv-columna {
+    min-width: 0;
+}
+
+.pagina-inicio .cv-seccion ul {
+    padding-left: 20px;
+}
+
+.pagina-inicio .cv-seccion li {
+    margin-bottom: 12px;
+}
+
+.pagina-inicio .cv-seccion strong {
+    color: white;
+}
+
+.pagina-inicio .cv-seccion a {
+    color: #65A5F5;
+    text-decoration: none;
+}
+
+.pagina-inicio .cv-seccion a:hover {
+    text-decoration: underline;
+}
+
+.pagina-inicio footer {
+    padding: 22px;
+    margin-top: 60px;
+    text-align: center;
+    background: #111C32;
+    color: #8FA3C1;
+    border-top: 1px solid #263B5C;
+}
+
+/* =========================================
+   3. INICIO DE SESIÓN
+========================================= */
+
+.pagina-login {
+    min-height: 100vh;
+    background: #0B1120;
+    color: #E5EAF3;
+}
+
+.pagina-login .login-barra {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    background: #0B1120;
+    border-bottom: 1px solid #26344B;
+}
+
+.pagina-login .login-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pagina-login .login-logo-icono,
+.pagina-login .login-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.pagina-login .login-logo-icono {
+    width: 38px;
+    height: 38px;
+}
+
+.pagina-login .login-main {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.pagina-login .login-container {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: linear-gradient(145deg, #17243A, #111C30);
+    border: 1px solid #293D5C;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.pagina-login .login-icono {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 22px;
+    font-size: 19px;
+    border-radius: 15px;
+}
+
+.pagina-login .login-etiqueta {
+    color: #65A5F5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.pagina-login .login-container h2 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.pagina-login .login-descripcion {
+    color: #A9BAD3;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.pagina-login .campo {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.pagina-login .campo label {
+    display: block;
+    color: #DCE6F5;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.pagina-login .campo input {
+    width: 100%;
+    padding: 13px 14px;
+    background: #0B1120;
+    color: white;
+    border: 1px solid #344A69;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.pagina-login .campo input:focus {
+    border-color: #3984E8;
+    box-shadow: 0 0 0 3px rgba(57, 132, 232, 0.12);
+}
+
+.pagina-login .campo input::placeholder {
+    color: #71829B;
+}
+
+.pagina-login .login-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    color: white;
+    border: 1px solid #3984E8;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pagina-login .login-container button:hover {
+    background: #3984E8;
+}
+
+.pagina-login #mensaje-login {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.pagina-login .enlace-volver {
+    display: inline-block;
+    margin-top: 25px;
+    color: #8FB9ED;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.pagina-login .enlace-volver:hover {
+    color: white;
+}
+
+.pagina-login .login-pie {
+    color: #71829B;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   4. PANEL DE ADMINISTRACIÓN
+========================================= */
+
+.pagina-admin {
+    min-height: 100vh;
+    background: #0B1120;
+    color: #E5EAF3;
+}
+
+/* Barra superior */
+
+.pagina-admin .admin-barra {
+    min-height: 75px;
+    padding: 12px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #101C30;
+    border-bottom: 1px solid #263A56;
+}
+
+.pagina-admin .admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.pagina-admin .admin-logo-icono {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    border-radius: 12px;
+    color: white;
+}
+
+/* Botón de cerrar sesión */
+
+.pagina-admin .btn-cerrar-sesion {
+    padding: 11px 20px;
+    background: transparent;
+    border: 1px solid #3B5272;
+    color: #DCE6F5;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.pagina-admin .btn-cerrar-sesion:hover {
+    background: #263A56;
+    border-color: #3984E8;
+}
+
+/* Contenido principal */
+
+.pagina-admin .admin-main {
+    width: 86%;
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0;
+}
+
+/* Bienvenida */
+
+.pagina-admin .admin-bienvenida {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 38px;
+    margin-bottom: 40px;
+    background: linear-gradient(120deg, #172B49, #14243C);
+    border: 1px solid #2B4568;
+    border-radius: 18px;
+}
+
+.pagina-admin .admin-etiqueta {
+    color: #60A5FA;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.pagina-admin .admin-bienvenida h1 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.pagina-admin .admin-descripcion {
+    color: #B5C2D5;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.pagina-admin .admin-nombre {
+    color: #60A5FA;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.pagina-admin .admin-icono {
+    min-width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    border-radius: 25px;
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* Sección de currículums */
+
+.pagina-admin .admin-titulo-seccion {
+    margin-bottom: 25px;
+}
+
+.pagina-admin .admin-titulo-seccion h2 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.pagina-admin .admin-titulo-seccion p {
+    color: #9EADC2;
+    line-height: 1.6;
+}
+
+.pagina-admin .admin-contenido {
+    margin-bottom: 50px;
+}
+
+/* Tarjetas de integrantes */
+
+.pagina-admin .lista-curriculums {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.pagina-admin .tarjeta-admin {
+    padding: 25px;
+    background: linear-gradient(145deg, #17243A, #111C30);
+    border: 1px solid #293D5C;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+
+.pagina-admin .tarjeta-admin:hover {
+    transform: translateY(-4px);
+    border-color: #3984E8;
+}
+
+.pagina-admin .tarjeta-admin h4 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.pagina-admin .tarjeta-admin p {
+    color: #A9BAD3;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.pagina-admin .etiqueta-propio {
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 6px 10px;
+    background: #19365B;
+    color: #8FB9ED;
+    border: 1px solid #315987;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Botones dentro del panel */
+
+.pagina-admin #informacion-perfil button {
+    padding: 10px 16px;
+    margin: 5px 5px 5px 0;
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    color: white;
+    border: 1px solid #3984E8;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pagina-admin #informacion-perfil button:hover {
+    background: #3984E8;
+    transform: translateY(-1px);
+}
+
+.pagina-admin #informacion-perfil .btn-volver {
+    background: transparent;
+    color: #8FB9ED;
+    border: 1px solid #3984E8;
+}
+
+.pagina-admin #informacion-perfil .btn-volver:hover {
+    background: #19365B;
+}
+
+/* Currículum dentro del panel */
+
+.pagina-admin #informacion-perfil .curriculum {
+    padding: 30px;
+    background: #111C30;
+    border: 1px solid #293D5C;
+    border-radius: 16px;
+    color: #E5EAF3;
+}
+
+.pagina-admin #informacion-perfil .curriculum h3,
+.pagina-admin #informacion-perfil .curriculum h4 {
+    color: white;
+}
+
+.pagina-admin #informacion-perfil .curriculum section {
+    margin-top: 22px;
+    padding: 20px;
+    background: #17243A;
+    border: 1px solid #293D5C;
+    border-radius: 10px;
+}
+
+.pagina-admin #informacion-perfil .curriculum section h4 {
+    color: #65A5F5;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.pagina-admin #informacion-perfil .curriculum p,
+.pagina-admin #informacion-perfil .curriculum li {
+    color: #C0CCDD;
+    font-size: 14px;
+}
+
+.pagina-admin #informacion-perfil .curriculum ul {
+    padding-left: 22px;
+}
+
+.pagina-admin #informacion-perfil .curriculum li {
+    margin-bottom: 10px;
+}
+
+/* Formularios de edición y administración */
+
+.pagina-admin .formulario-edicion,
+.pagina-admin #informacion-perfil form {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #111C30;
+    border: 1px solid #293D5C;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.pagina-admin .formulario-edicion h3,
+.pagina-admin #informacion-perfil form h3 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #293D5C;
+}
+
+.pagina-admin .formulario-edicion .campo,
+.pagina-admin #informacion-perfil form .campo {
+    margin-bottom: 20px;
+}
+
+.pagina-admin .formulario-edicion label,
+.pagina-admin #informacion-perfil form label {
+    display: block;
+    color: #DCE6F5;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.pagina-admin .formulario-edicion input,
+.pagina-admin .formulario-edicion textarea,
+.pagina-admin #informacion-perfil form input,
+.pagina-admin #informacion-perfil form textarea,
+.pagina-admin #informacion-perfil form select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0B1120;
+    color: white;
+    border: 1px solid #344A69;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.pagina-admin .formulario-edicion textarea,
+.pagina-admin #informacion-perfil form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.pagina-admin .formulario-edicion input:focus,
+.pagina-admin .formulario-edicion textarea:focus,
+.pagina-admin #informacion-perfil form input:focus,
+.pagina-admin #informacion-perfil form textarea:focus,
+.pagina-admin #informacion-perfil form select:focus {
+    border-color: #3984E8;
+    box-shadow: 0 0 0 3px rgba(57, 132, 232, 0.12);
+}
+
+.pagina-admin #informacion-perfil form option {
+    background: #111C30;
+    color: white;
+}
+
+/* Mensajes y listados */
+
+.pagina-admin #informacion-perfil p {
+    color: #C0CCDD;
+}
+
+.pagina-admin #informacion-perfil h3 {
+    color: white;
+}
+
+.pagina-admin #informacion-perfil h4 {
+    color: #65A5F5;
+}
+
+.pagina-admin #informacion-perfil a {
+    color: #65A5F5;
+    text-decoration: none;
+}
+
+.pagina-admin #informacion-perfil a:hover {
+    text-decoration: underline;
+}
+
+/* Pie de página */
+
+.pagina-admin .admin-footer {
+    padding: 25px;
+    text-align: center;
+    background: #101C30;
+    border-top: 1px solid #263A56;
+    color: #8190A5;
+    font-size: 13px;
+}
+
+/* =========================================
+   5. DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .pagina-inicio .cv-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-inicio .cv-encabezado {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .pagina-inicio #contenedor-perfiles .curriculum {
+        padding: 20px;
+    }
+
+    .pagina-admin .admin-main {
+        width: 90%;
+        margin: 25px auto;
+    }
+
+    .pagina-admin .admin-bienvenida {
+        padding: 25px;
+    }
+
+    .pagina-admin .admin-bienvenida h1 {
+        font-size: 25px;
+    }
+
+    .pagina-admin .admin-icono {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pagina-inicio .barra-superior,
+    .pagina-login .login-barra,
+    .pagina-admin .admin-barra {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .pagina-inicio header {
+        padding: 45px 15px;
+    }
+
+    .pagina-inicio header h1 {
+        font-size: 28px;
+    }
+
+    .pagina-inicio main {
+        margin: 30px auto;
+    }
+
+    .pagina-inicio .acceso-integrantes {
+        margin: 40px auto;
+        padding: 30px 20px;
+    }
+
+    .pagina-login .login-container {
+        padding: 25px;
+    }
+
+    .pagina-admin .admin-logo {
+        font-size: 14px;
+    }
+
+    .pagina-admin .btn-cerrar-sesion {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .pagina-admin .formulario-edicion,
+    .pagina-admin #informacion-perfil form {
+        padding: 20px;
+    }
+
+    .pagina-admin #informacion-perfil button {
+        margin: 5px 3px 5px 0;
+    }
+}
+
+/* =========================================
+   CORRECCIONES VISUALES DEL PANEL
+========================================= */
+
+/* Las tarjetas se alinean arriba y no se estiran */
+.pagina-admin .lista-curriculums {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px;
+}
+
+/* Cada tarjeta ocupa solamente el espacio que necesita */
+.pagina-admin .tarjeta-admin {
+    align-self: start;
+    height: fit-content;
+    min-height: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    background: #17243A;
+    border: 1px solid #293D5C;
+    border-radius: 14px;
+}
+
+/* Título y descripción */
+.pagina-admin .tarjeta-admin h4 {
+    margin-bottom: 12px;
+    color: #FFFFFF;
+}
+
+.pagina-admin .tarjeta-admin p {
+    margin-bottom: 18px;
+    color: #A9BAD3;
+}
+
+/* Botones de cada tarjeta */
+.pagina-admin .tarjeta-admin button {
+    width: 100%;
+    margin: 5px 0;
+    padding: 11px 14px;
+    background: #2166C1;
+    border: 1px solid #3984E8;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pagina-admin .tarjeta-admin button:hover {
+    background: #3984E8;
+}
+
+/* Etiqueta de tu propio currículum */
+.pagina-admin .tarjeta-admin .etiqueta-propio {
+    align-self: flex-start;
+    margin: 0 0 15px;
+}
+
+/* Botón cerrar sesión */
+.pagina-admin .admin-barra .btn-cerrar-sesion {
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    border: 1px solid #3984E8;
+    color: #FFFFFF;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.pagina-admin .admin-barra .btn-cerrar-sesion:hover {
+    background: #3984E8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 120, 215, 0.25);
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 850px) {
+    .pagina-admin .lista-curriculums {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 580px) {
+    .pagina-admin .lista-curriculums {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-admin .tarjeta-admin {
+        width: 100%;
+    }
+}
+/* Botón cerrar sesión */
+.pagina-admin .admin-barra .btn-cerrar-sesion {
+    background: linear-gradient(135deg, #2878D7, #1755A5);
+    color: #FFFFFF;
+    border: 1px solid #3984E8;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pagina-admin .admin-barra .btn-cerrar-sesion:hover {
+    background: #3984E8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 120, 215, 0.25);
+}
+
+/* CONTENEDOR DEL CURRÍCULUM */
+.pagina-admin .curriculum-contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* ENCABEZADO DEL CURRÍCULUM */
+.pagina-admin .curriculum-encabezado {
+    background: #17243A;
+    border: 1px solid #293D5C;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.pagina-admin .curriculum-encabezado h2 {
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.pagina-admin .curriculum-encabezado p {
+    color: #9FB4D1;
+    margin: 0;
+}
+
+/* BLOQUES DE INFORMACIÓN */
+.pagina-admin .bloque-curriculum {
+    background: #17243A;
+    border: 1px solid #293D5C;
+    border-left: 4px solid #3984E8;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.pagina-admin .bloque-curriculum h3 {
+    color: #65A5F5;
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+.pagina-admin .bloque-curriculum p,
+.pagina-admin .bloque-curriculum li {
+    color: #D1DCEC;
+    line-height: 1.7;
+}
+
+.pagina-admin .bloque-curriculum ul {
+    padding-left: 22px;
+    margin: 0;
+}
+
+.pagina-admin .bloque-curriculum li {
+    margin-bottom: 10px;
+}

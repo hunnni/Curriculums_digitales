@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso para integrantes | Currículums Digitales</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="pagina-login">
+
+    <nav class="login-barra">
+        <a href="index.html" class="login-logo">
+            <span class="login-logo-icono">CD</span>
+            <span>Currículums Digitales</span>
+        </a>
+    </nav>
+
+    <main class="login-main">
+
+        <section class="login-container">
+
+            <div class="login-icono">CD</div>
+
+            <h2>Bienvenido de nuevo</h2>
+
+            <p class="login-descripcion">
+                Ingresa tus credenciales para administrar y actualizar tu currículum profesional.
+            </p>
+
+            <form id="formulario-login">
+
+                <div class="campo">
+                    <label for="email">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Ingresa tu contraseña"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Iniciar sesión →
+                </button>
+
+                <p id="mensaje-login"></p>
+
+            </form>
+
+            <a href="index.html" class="enlace-volver">
+                ← Volver a la página principal
+            </a>
+
+        </section>
+
+        <p class="login-pie">
+            Acceso exclusivo para integrantes del equipo
+        </p>
+
+    </main>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
