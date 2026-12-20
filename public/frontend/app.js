@@ -41,7 +41,7 @@ function mostrarPerfiles(perfiles) {
     // Fotografías de los integrantes
     const fotografias = {
         1: "../imagenes/ricardo.jpg",
-        2: "../imagenes/constanza.jpg",
+        2: "../imagenes/constanza.jpg?v=2",
         3: "../imagenes/fernanda.jpg"
     };
 
@@ -105,12 +105,16 @@ function mostrarCurriculum(perfil) {
     const proyectos = perfil.proyectos || [];
 
     const fotografias = {
-        1: "../imagenes/ricardo.jpg",
+       1: "../imagenes/ricardo.jpeg?v=2",
         2: "../imagenes/constanza.jpg",
         3: "../imagenes/fernanda.jpg"
     };
 
     const fotografia = fotografias[perfil.user_id];
+
+    console.log("Nombre:", perfil.nombre_completo);
+    console.log("User ID:", perfil.user_id);
+    console.log("Fotografía:", fotografia);
 
     seccion.querySelector("h2").textContent = "Currículum profesional";
 
