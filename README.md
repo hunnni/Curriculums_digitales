@@ -1,59 +1,169 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+ ## Currículums Digitales
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Descripción del proyecto
 
-## About Laravel
+Currículums Digitales es una aplicación web que permite visualizar los currículums profesionales de los integrantes del equipo y administrar su información personal y profesional.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+El sistema permite consultar perfiles públicamente y ofrece un panel de administración con autenticación JWT para modificar la información del usuario que inició sesión.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Tecnologías utilizadas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** PHP 8.2 y Laravel 12.77.
+- **Base de datos:** MySQL 8.0.
+- **Frontend:** HTML5, CSS3 y JavaScript.
+- **Comunicación:** API REST mediante Fetch API y formato JSON.
+- **Autenticación:** JWT mediante `tymon/jwt-auth`.
+- **Contenedores:** Docker y Docker Compose.
+- **Control de versiones:** Git y GitHub.
 
-## Learning Laravel
+## 3. Estructura del proyecto
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+El proyecto está organizado de la siguiente manera:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `app/Models/`: modelos y relaciones de la base de datos.
+- `app/Http/Controllers/`: controladores que procesan las solicitudes.
+- `routes/api.php`: definición de las rutas de la API REST.
+- `database/migrations/`: estructura de las tablas.
+- `database/seeders/`: datos iniciales de prueba.
+- `public/frontend/`: archivos HTML, CSS y JavaScript de la interfaz.
+- `Dockerfile`: configuración del contenedor de Laravel.
+- `docker-compose.yml`: configuración de los servicios de la aplicación y la base de datos.
 
-## Laravel Sponsors
+## 4. Modelo de datos
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+La base de datos `bd_curriculums` utiliza seis tablas principales:
 
-### Premium Partners
+- **users:** almacena las cuentas de usuario.
+- **perfiles:** contiene la información general de cada currículum.
+- **cursos:** registra los cursos aprobados.
+- **habilidades:** almacena las habilidades de cada integrante.
+- **experiencias:** registra la experiencia laboral.
+- **proyectos:** contiene los proyectos realizados.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Cada usuario tiene un perfil asociado. A su vez, cada perfil puede tener varios cursos, habilidades, experiencias y proyectos.
 
-## Contributing
+## 5. Principales endpoints de la API REST
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Método | Endpoint | Función |
+|---|---|---|
+| POST | `/api/login` | Iniciar sesión y obtener JWT. |
+| POST | `/api/logout` | Cerrar sesión e invalidar el token. |
+| GET | `/api/me` | Obtener el usuario autenticado. |
+| GET | `/api/perfiles` | Consultar todos los perfiles. |
+| GET | `/api/perfiles/{id}` | Consultar un perfil específico. |
+| PUT | `/api/perfiles/{id}` | Actualizar un perfil propio. |
+| GET / POST | `/api/perfiles/{perfilId}/cursos` | Consultar y registrar cursos. |
+| PUT / DELETE | `/api/cursos/{id}` | Actualizar y eliminar cursos. |
 
-## Code of Conduct
+La API también contempla operaciones CRUD para habilidades, experiencias y proyectos.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 6. Autenticación y seguridad
 
-## Security Vulnerabilities
+El sistema utiliza JSON Web Token (JWT) para autenticar a los usuarios.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Después de iniciar sesión, el backend genera un token que el frontend almacena en `localStorage`. Este token se envía en las solicitudes protegidas mediante el encabezado `Authorization: Bearer`.
 
-## License
+Las rutas protegidas utilizan el middleware de autenticación. Además, el backend verifica que cada usuario solamente pueda modificar la información de su propio perfil y sus registros asociados.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **401 Unauthorized:** solicitud sin autenticación válida.
+- **403 Forbidden:** usuario autenticado que intenta modificar información de otro integrante.
+
+Al cerrar sesión, el token se invalida y se elimina del almacenamiento local del navegador.
+
+## 7. Instalación y ejecución con Docker
+
+### Requisitos previos
+
+- Docker Desktop instalado y en ejecución.
+- Git instalado.
+
+### Pasos para ejecutar el proyecto
+
+**1. Clonar el repositorio**
+
+```bash
+git clone https://github.com/hunnni/Curriculums_digitales.git
+cd Curriculums_digitales
+```
+
+**2. Crear el archivo de configuración**
+
+Copiar `.env.example` y crear un archivo llamado `.env` en la raíz del proyecto.
+
+En Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configurar en `.env` las variables de conexión:
+
+```env
+APP_ENV=local
+APP_DEBUG=true
+
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=bd_curriculums
+DB_USERNAME=root
+DB_PASSWORD=root12345
+```
+
+El valor de `DB_PASSWORD` debe coincidir con el configurado en Docker Compose. Si se cambia, debe utilizarse el mismo valor en ambos archivos.
+
+**3. Construir e iniciar los contenedores**
+
+```bash
+docker compose up -d --build
+```
+
+**4. Generar las claves de la aplicación y JWT**
+
+```bash
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan jwt:secret
+```
+
+**5. Crear las tablas y cargar los datos iniciales**
+
+```bash
+docker compose exec app php artisan migrate --seed
+```
+
+### Acceso al sistema
+
+- **Aplicación web:** http://localhost:8000/frontend/
+- **API REST:** http://localhost:8000/api
+
+Para detener los contenedores:
+
+```bash
+docker compose stop
+```
+
+Para volver a iniciar los contenedores:
+
+```bash
+docker compose up -d
+```
+
+La base de datos utiliza un volumen persistente llamado `mysql_data`, por lo que los datos se conservan al detener o reiniciar los contenedores.
+
+## 8. Usuarios de prueba
+
+Las siguientes cuentas permiten acceder al sistema y probar las funcionalidades de administración. Son credenciales destinadas exclusivamente al entorno de demostración.
+
+| Integrante | Correo electrónico | Contraseña |
+|---|---|---|
+| Ricardo Torrijos | ricardo@curriculums.test | 12345678 |
+| Constanza Espinoza | constanza@curriculums.test | 12345678 |
+| Fernanda Trigo | fernanda@curriculums.test | 12345678 |
+
+## 9. Consideraciones
+
+- Los perfiles pueden visualizarse públicamente sin iniciar sesión.
+- Para modificar información es necesario autenticarse.
+- Cada integrante puede administrar únicamente su propio currículum.
+- Las contraseñas y claves reales de configuración no deben publicarse en el repositorio.
+- El archivo `.env` no debe subirse a GitHub; se debe utilizar `.env.example` como referencia.
