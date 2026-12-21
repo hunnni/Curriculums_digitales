@@ -1,6 +1,4 @@
-
-const API_URL = "http://127.0.0.1:8000/api";
-
+const API_URL = "/api";
 // Escapar texto para evitar interpretar datos como HTML
 function escaparHTML(texto) {
     return String(texto ?? "").replace(/[&<>"']/g, caracter => ({
@@ -42,7 +40,7 @@ function mostrarPerfiles(perfiles) {
     const fotografias = {
         1: "../imagenes/ricardo.jpg",
         2: "../imagenes/constanza.jpg?v=2",
-        3: "../imagenes/fernanda.jpg"
+        3: "../imagenes/fernanda.jpg?v=2"
     };
 
     perfiles.forEach(perfil => {
@@ -105,9 +103,9 @@ function mostrarCurriculum(perfil) {
     const proyectos = perfil.proyectos || [];
 
     const fotografias = {
-       1: "../imagenes/ricardo.jpeg?v=2",
-        2: "../imagenes/constanza.jpg",
-        3: "../imagenes/fernanda.jpg"
+       1: "../imagenes/ricardo.jpg?v=2",
+        2: "../imagenes/constanza.jpg?v=2",
+        3: "../imagenes/fernanda.jpg?v=2"
     };
 
     const fotografia = fotografias[perfil.user_id];
